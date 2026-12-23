@@ -1,7 +1,9 @@
 name: vybase
 description: Vybase SDK for Flutter and Dart — sign-up, sign-in (password, email/SMS/WhatsApp codes, Google, Vybase), sessions and user management.
 version: 0.1.0
-repository: https://github.com/FZHAMZAALI/project-/tree/main/packages/sdk-flutter
+repository: https://github.com/vybase/vybase-flutter
+homepage: https://vybase.in
+documentation: https://docs.vybase.in/
 publish_to: none
 
 environment:

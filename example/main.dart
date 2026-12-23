@@ -1,7 +1,7 @@
 import 'package:vybase/vybase.dart';
 
 Future<void> main() async {
-  final zyv = Vybase(url: 'https://auth.zyvraone.site', key: 'pk_your_publishable_key');
+  final zyv = Vybase(url: 'https://api.vybase.in', key: 'pk_your_publishable_key');
 
   zyv.auth.onAuthStateChange.listen((state) => print('auth: ${state.event} ${state.session?.user.email}'));
 
