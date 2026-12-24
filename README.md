@@ -9,6 +9,8 @@
 
 Add sign-in and session management to a Flutter app.
 
+This package currently includes the **auth** module: email/password, OTP, OAuth, sessions, and user management. Full Vybase platform docs: [https://docs.vybase.in/](https://docs.vybase.in/).
+
 ```yaml
 dependencies:
   vybase:
@@ -25,14 +27,14 @@ await zyv.auth.signUp(email: email, password: password);
 await zyv.auth.signInWithPassword(email: email, password: password);
 
 // Email / SMS / WhatsApp code
-await zyv.auth.signInWithOtp(phone: '+923001234567', channel: OtpChannel.whatsapp);
-await zyv.auth.verifyOtp(phone: '+923001234567', code: code);
+await zyv.auth.signInWithOtp(phone: '+919876543210', channel: OtpChannel.whatsapp);
+await zyv.auth.verifyOtp(phone: '+919876543210', code: code);
 
 // Native Google sign-in (google_sign_in package)
 final g = await GoogleSignIn(serverClientId: '<web client id>').signIn();
 await zyv.auth.signInWithIdToken(idToken: (await g!.authentication).idToken!);
 
-// Browser OAuth (Google / Vybase) with flutter_web_auth_2
+// Browser OAuth (`OAuthProvider.google` or `OAuthProvider.zyvraon`) with flutter_web_auth_2
 final url = await zyv.auth.getOAuthSignInUrl(provider: OAuthProvider.zyvraon, redirectTo: 'com.myapp://callback');
 final result = await FlutterWebAuth2.authenticate(url: url.toString(), callbackUrlScheme: 'com.myapp');
 await zyv.auth.exchangeCodeForSession(Uri.parse(result).queryParameters['code']!);
@@ -46,7 +48,7 @@ Errors are thrown as `VybaseException` with a stable `code` (`email_taken`, `inv
 `otp_invalid`, `rate_limited`, `network_error`, …).
 
 Keep the session across app launches by passing a `VybaseStorage` — see `lib/src/storage.dart` for a
-`flutter_secure_storage` adapter. Add your app's scheme (e.g. `com.myapp://callback`) in the dashboard under
+`flutter_secure_storage` adapter. Add your app's scheme (e.g. `com.myapp://callback`) in the Vybase Console (`https://console.vybase.in`) under
 Auth → URL configuration.
 
 Tests run against a real API: `VYBASE_TEST_URL=http://localhost:8787 VYBASE_TEST_ADMIN=dev dart test`.
