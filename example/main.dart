@@ -7,8 +7,8 @@ Future<void> main() async {
 
   try {
     // WhatsApp code sign-in
-    await zyv.auth.signInWithOtp(phone: '+923001234567', channel: OtpChannel.whatsapp);
-    final res = await zyv.auth.verifyOtp(phone: '+923001234567', code: '123456');
+    await zyv.auth.signInWithOtp(phone: '+919876543210', channel: OtpChannel.whatsapp);
+    final res = await zyv.auth.verifyOtp(phone: '+919876543210', code: '123456');
     print('Signed in as ${res.user.phone}');
   } on VybaseException catch (e) {
     print('Failed: ${e.code} — ${e.message}');
